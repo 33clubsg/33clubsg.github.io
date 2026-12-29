@@ -278,7 +278,7 @@ const SORDER = ['Whisky','Cognac','Bas-Armagnac','Calvados','Fine & Marc','Rum',
 const NAV = [];
 for (const t of DATA.tabs){
   if (WINEK.includes(t.key)){ if (!NAV.some(n => n.key === 'wine')) NAV.push({key:'wine', label:'Wine List'}); }
-  else if (SPK.includes(t.key)){ if (!NAV.some(n => n.key === 'spirits')){ NAV.push({key:'spirits', label:'Spirits'}); NAV.push({key:'sake', label:'Sake & Soju'}); } }
+  else if (SPK.includes(t.key)){ if (!NAV.some(n => n.key === 'spirits')){ NAV.push({key:'spirits', label:'Spirits'}); NAV.push({key:'sake', label:'Sake'}); } }
   else NAV.push({key:t.key, label:t.label});
 }
 let cur = NAV[0].key, F = {};
@@ -463,7 +463,7 @@ function render(){
         norm(`${r.it.name} ${r.g.title} ${r.it.vin} ${r.it.desc} ${n.label} ${r.col||''} ${r.it.sg||''} ${r.it.ap||''} ${r.it.rg||''} ${r.it.co||''} ${r.it.sr||''} ${r.it.gr||''} ${r.it.wy||''} ${ZH[r.it.name]||''} ${ZH[r.g.title]||''} ${ZH[r.it.co]||''} ${ZH[r.it.rg]||''} ${ZH[r.it.sr]||''} ${ZH[r.it.ap]||''} ${ZH[r.it.gr]||''} ${ZH[r.col]||''} ${ZH[n.label]||''}`).includes(q));
       if (n.key === 'wine') for (const [c] of COLS) html += block(c, recs.filter(r => r.col === c));
       else if (n.key === 'spirits') for (const c of uniq(recs.map(r => r.col))) html += block(c, recs.filter(r => r.col === c), 'Glass / Bottle');
-      else if (n.key === 'sake') html += block('Sake & Soju', recs, 'Glass / Bottle');
+      else if (n.key === 'sake') html += block('Sake', recs, 'Glass / Bottle');
       else if (TAB(n.key)) html += block(n.label, recs, TAB(n.key).note);
     }
   } else {
@@ -471,7 +471,7 @@ function render(){
     const recs = records(cur).filter(r => tagOK(r) && passes(r, '__end'));
     if (cur === 'wine') for (const [c] of COLS) html += block(c, recs.filter(r => r.col === c), c === 'Half Bottles' ? '37.5cl' : '');
     else if (cur === 'spirits') for (const c of uniq(recs.map(r => r.col))) html += block(c, recs.filter(r => r.col === c), 'Glass / Bottle');
-    else if (cur === 'sake') html = block('Sake & Soju', recs, 'Glass / Bottle');
+    else if (cur === 'sake') html = block('Sake', recs, 'Glass / Bottle');
     else { const n = NAV.find(x => x.key === cur); html = block(n.label, recs, TAB(cur) && TAB(cur).note); }
   }
   const act = [pick ? SUN+' '+esc(Z('Picks')) : '', org ? '🌿 '+esc(Z('Organic')) : '', newb ? NEWI+' '+esc(Z('Latest arrival')) : '', lastb ? BOT+' '+esc(Z('Last bottle')) : '', band ? esc(Z('Bottle'))+' '+BANDS.find(x => x[0] === band)[1] : ''].filter(Boolean);
